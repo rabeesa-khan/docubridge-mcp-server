@@ -1,0 +1,88 @@
+[
+  {
+    "title": "Account Management",
+    "path": "docs/account-management.md",
+    "content": "# Account Management\n\n## Updating Your Profile\n\nUsers can update their profile information from Account Settings.\n\nTo update your profile:\n\n1. Sign in to NexaDesk.\n2. Open Settings.\n3. Select My Profile.\n4. Update your display name or profile details.\n5. Select Save Changes.\n\n## Changing Your Email Address\n\nTo change the email address associated with an account:\n\n1. Open Settings.\n2. Select Security.\n3. Choose Change Email.\n4. Enter the new email address.\n5. Confirm the change using the verification link sent to the new address.\n\nThe new email address becomes active after verification.\n\n## Resetting Your Password\n\nIf you forget your password:\n\n1. Open the NexaDesk sign-in page.\n2. Select Forgot Password.\n3. Enter your registered email address.\n4. Open the password reset email.\n5. Follow the reset link.\n6. Create a new password.\n\nPassword reset links expire after 30 minutes.\n\n## Enabling Multi-Factor Authentication\n\nMulti-factor authentication (MFA) adds an extra verification step during sign-in.\n\nTo enable MFA:\n\n1. Open Settings.\n2. Select Security.\n3. Choose Enable MFA.\n4. Follow the authenticator setup instructions.\n5. Enter the verification code to complete setup.\n\n## Team Roles and Permissions\n\nNexaDesk supports three basic team roles:\n\n- **Owner:** Can manage billing, workspace settings, team members, and all support features.\n- **Admin:** Can manage team members, settings, and support workflows.\n- **Agent:** Can manage assigned support tickets and customer conversations.\n\n## Deactivating an Account\n\nUsers who want to deactivate their account should contact their workspace owner or NexaDesk support.\n\nAccount deactivation may affect access to workspace data and active support workflows.",
+    "sections": [
+      "Account Management",
+      "Updating Your Profile",
+      "Changing Your Email Address",
+      "Resetting Your Password",
+      "Enabling Multi-Factor Authentication",
+      "Team Roles and Permissions",
+      "Deactivating an Account"
+    ]
+  },
+  {
+    "title": "API Authentication",
+    "path": "docs/api-authentication.md",
+    "content": "# API Authentication\n\n## Overview\n\nThe NexaDesk API allows developers to access workspace data and integrate support features into their applications.\n\nAPI requests must include a valid API key for authentication.\n\n## Creating an API Key\n\nTo create an API key:\n\n1. Sign in to NexaDesk.\n2. Open Settings.\n3. Navigate to Developer Settings.\n4. Select API Keys.\n5. Choose Create New Key.\n6. Enter a descriptive name for the key.\n7. Confirm creation and securely store the generated key.\n\nThe full API key is displayed only when it is first created.\n\n## Sending an Authenticated Request\n\nInclude the API key in the HTTP Authorization header using the Bearer scheme.\n\nExample:\n\n`Authorization: Bearer YOUR_API_KEY`\n\nRequests without a valid API key may be rejected.\n\n## API Key Expiration\n\nAPI keys can have an expiration date. Once a key expires, it can no longer authenticate API requests.\n\nCreate a replacement key before the existing key expires to avoid service interruptions.\n\n## Rotating an API Key\n\nKey rotation means replacing an existing API key with a new one.\n\nRecommended process:\n\n1. Create a replacement API key.\n2. Update your application configuration.\n3. Test API requests using the new key.\n4. Revoke the old key after confirming the replacement works.\n\n## Revoking an API Key\n\nTo revoke a key:\n\n1. Open Developer Settings.\n2. Select API Keys.\n3. Find the key you want to revoke.\n4. Select Revoke.\n5. Confirm the action.\n\nA revoked key cannot be used again.\n\n## Common Authentication Errors\n\n- **401 Unauthorized:** The API key is missing, invalid, or expired.\n- **403 Forbidden:** Authentication succeeded, but the account does not have permission to access the requested resource.\n- **429 Too Many Requests:** The API rate limit has been exceeded.\n\nCheck your API key and account permissions when authentication requests fail.",
+    "sections": [
+      "API Authentication",
+      "Overview",
+      "Creating an API Key",
+      "Sending an Authenticated Request",
+      "API Key Expiration",
+      "Rotating an API Key",
+      "Revoking an API Key",
+      "Common Authentication Errors"
+    ]
+  },
+  {
+    "title": "Billing and Subscription Management",
+    "path": "docs/billing.md",
+    "content": "# Billing and Subscription Management\n\n## Available Subscription Plans\n\nNexaDesk provides three fictional subscription plans:\n\n- **Free:** Basic support ticket management for individuals and small teams.\n- **Team:** Collaboration features, team management, and additional workspace capabilities.\n- **Business:** Advanced workspace management, expanded usage limits, and priority support.\n\n## Viewing Billing Information\n\nWorkspace owners can view billing information:\n\n1. Sign in to NexaDesk.\n2. Open Settings.\n3. Select Billing.\n4. Review the current subscription, payment details, and invoices.\n\n## Upgrading a Subscription\n\nTo upgrade a subscription:\n\n1. Open Settings.\n2. Select Billing.\n3. Choose View Plans.\n4. Select the desired plan.\n5. Review the plan details.\n6. Confirm the upgrade.\n\nOnly workspace owners can change subscription plans.\n\n## Monthly and Annual Billing\n\nNexaDesk supports monthly and annual billing options.\n\nMonthly subscriptions are billed every month. Annual subscriptions are billed once per year.\n\nThe billing cycle can be reviewed in the Billing section.\n\n## Downloading an Invoice\n\nTo access an invoice:\n\n1. Open Settings.\n2. Navigate to Billing.\n3. Find the Invoice History section.\n4. Select the invoice you want.\n5. Choose Download Invoice.\n\n## Payment Failure\n\nIf a subscription payment fails:\n\n- Check whether the payment method is valid.\n- Confirm that sufficient funds are available.\n- Review any payment notification.\n- Contact your payment provider if necessary.\n- Ask the workspace owner to update the payment method.\n\n## Cancelling a Subscription\n\nTo cancel a subscription:\n\n1. Open Settings.\n2. Select Billing.\n3. Find the active subscription.\n4. Choose Cancel Subscription.\n5. Review the cancellation information.\n6. Confirm cancellation.\n\nOnly workspace owners can cancel subscriptions.\n\n## Billing Permissions\n\nWorkspace owners can manage subscriptions, payment methods, and invoices.\n\nAdmins and agents can view workspace features according to their assigned permissions, but cannot independently change billing settings.\n",
+    "sections": [
+      "Billing and Subscription Management",
+      "Available Subscription Plans",
+      "Viewing Billing Information",
+      "Upgrading a Subscription",
+      "Monthly and Annual Billing",
+      "Downloading an Invoice",
+      "Payment Failure",
+      "Cancelling a Subscription",
+      "Billing Permissions"
+    ]
+  },
+  {
+    "title": "Getting Started with NexaDesk",
+    "path": "docs/getting-started.md",
+    "content": "# Getting Started with NexaDesk\n\n## Introduction\n\nNexaDesk is a customer support platform that helps businesses manage customer conversations, organize support requests, and improve response workflows.\n\n## Creating an Account\n\nTo start using NexaDesk:\n\n1. Visit the NexaDesk registration page.\n2. Enter your name and email address.\n3. Create a secure password.\n4. Verify your email address.\n5. Sign in to your account.\n\n## Dashboard Overview\n\nThe NexaDesk dashboard provides access to:\n\n- Support tickets\n- Customer conversations\n- Team members\n- Account settings\n- Usage statistics\n\n## First Support Ticket\n\nTo create your first support ticket:\n\n1. Open the Support Tickets section.\n2. Select Create New Ticket.\n3. Enter a descriptive title.\n4. Add the customer's message.\n5. Assign the ticket to a team member.\n6. Save the ticket.\n\n## Supported Browsers\n\nNexaDesk is designed to work with modern browsers, including Chrome, Edge, Firefox, and Safari.",
+    "sections": [
+      "Getting Started with NexaDesk",
+      "Introduction",
+      "Creating an Account",
+      "Dashboard Overview",
+      "First Support Ticket",
+      "Supported Browsers"
+    ]
+  },
+  {
+    "title": "DocuBridge MCP — Tool Contracts",
+    "path": "docs/tool-contracts.md",
+    "content": "# DocuBridge MCP — Tool Contracts\n\n## 1. search_docs\n\n**Purpose:** Search the local NexaDesk documentation and find relevant documents.\n\n**Input:**\n- query: string — the user's search terms.\n- limit: integer — maximum number of results; default 5, maximum 10.\n\n**Output:**\nA list of matching documents containing:\n- title\n- path\n- snippet\n\n**Rules:**\n- Search is case-insensitive.\n- Return the most relevant matches first.\n- Never return the complete document through search.\n- Return no more than 10 results.\n- Return an empty list when no matches are found.\n\n## 2. read_doc\n\n**Purpose:** Read the complete contents of one document when its exact path is known.\n\n**Input:**\n- path: string — exact relative path inside the docs folder.\n\n**Output:**\n- title\n- path\n- content\n\n**Rules:**\n- Only read Markdown documents inside the docs folder.\n- Reject paths that attempt to access files outside the docs folder.\n- Return a clear error if the document does not exist.\n- Never modify the document.\n\n## 3. list_sections\n\n**Purpose:** List the headings and sections inside one document.\n\n**Input:**\n- path: string — exact relative path inside the docs folder.\n\n**Output:**\n- title\n- path\n- sections: list of heading names.\n\n**Rules:**\n- Extract Markdown headings beginning with #.\n- Preserve their original order.\n- Only access documents inside the docs folder.\n- Return a clear error if the document does not exist.\n- Never modify the document.\n\n## Global Security Rules\n\n- All three tools are read-only.\n- No document creation, editing, or deletion.\n- No access outside the docs directory.\n- Search results must contain short snippets, not entire documents.\n- Invalid paths and invalid limits must be handled safely.",
+    "sections": [
+      "DocuBridge MCP — Tool Contracts",
+      "1. search_docs",
+      "2. read_doc",
+      "3. list_sections",
+      "Global Security Rules"
+    ]
+  },
+  {
+    "title": "Troubleshooting",
+    "path": "docs/troubleshooting.md",
+    "content": "# Troubleshooting\n\n## Unable to Sign In\n\nIf you cannot sign in to NexaDesk:\n\n1. Check that your email address is correct.\n2. Confirm that your password is correct.\n3. Check whether Caps Lock is enabled.\n4. If you forgot your password, use the Forgot Password option.\n5. Make sure your account has been verified.\n\nIf the problem continues, contact your workspace administrator.\n\n## Verification Email Not Received\n\nIf you do not receive an account verification email:\n\n1. Check your spam or junk folder.\n2. Confirm that you entered the correct email address.\n3. Wait a few minutes and check again.\n4. Request another verification email if the option is available.\n\n## API Returns 401 Unauthorized\n\nA 401 response usually means the API request could not be authenticated.\n\nPossible causes:\n\n- API key is missing.\n- API key is incorrect.\n- API key has expired.\n- Authorization header is incorrectly formatted.\n\nCheck the API Authentication documentation for the correct Bearer token format.\n\n## API Returns 403 Forbidden\n\nA 403 response means the request was authenticated, but the account does not have permission to access the requested resource.\n\nCheck your workspace role and required permissions.\n\n## API Returns 429 Too Many Requests\n\nA 429 response means the API rate limit has been exceeded.\n\nWait before sending additional requests and review your application's request frequency.\n\n## Support Tickets Not Loading\n\nIf support tickets do not load:\n\n1. Check your internet connection.\n2. Refresh the NexaDesk page.\n3. Sign out and sign in again.\n4. Try a supported modern browser.\n5. Contact support if the issue continues.\n\n## Dashboard Display Problems\n\nIf the dashboard appears incorrectly:\n\n- Update your browser.\n- Clear the browser cache.\n- Disable browser extensions temporarily.\n- Try opening NexaDesk in another supported browser.\n\n## Contacting Support\n\nIf none of these steps resolve the issue, contact your workspace administrator or NexaDesk support. Include the error message and a short description of the problem.",
+    "sections": [
+      "Troubleshooting",
+      "Unable to Sign In",
+      "Verification Email Not Received",
+      "API Returns 401 Unauthorized",
+      "API Returns 403 Forbidden",
+      "API Returns 429 Too Many Requests",
+      "Support Tickets Not Loading",
+      "Dashboard Display Problems",
+      "Contacting Support"
+    ]
+  }
+]

@@ -1,0 +1,81 @@
+
+{
+  "description": "DocuBridge MCP retrieval evaluation dataset",
+  "questions": [
+    {
+      "id": 1,
+      "question": "How do I get started with NexaDesk?",
+      "expected_docs": ["docs/getting-started.md"]
+    },
+    {
+      "id": 2,
+      "question": "Where can I find the initial setup instructions?",
+      "expected_docs": ["docs/getting-started.md"]
+    },
+    {
+      "id": 3,
+      "question": "How do I manage my NexaDesk account?",
+      "expected_docs": ["docs/account-management.md"]
+    },
+    {
+      "id": 4,
+      "question": "How can I enable multi-factor authentication?",
+      "expected_docs": ["docs/account-management.md"]
+    },
+    {
+      "id": 5,
+      "question": "How do I create an API key?",
+      "expected_docs": ["docs/api-authentication.md"]
+    },
+    {
+      "id": 6,
+      "question": "How do I authenticate API requests?",
+      "expected_docs": ["docs/api-authentication.md"]
+    },
+    {
+      "id": 7,
+      "question": "What does a 401 Unauthorized API error mean?",
+      "expected_docs": ["docs/troubleshooting.md"]
+    },
+    {
+      "id": 8,
+      "question": "How can I troubleshoot common NexaDesk problems?",
+      "expected_docs": ["docs/troubleshooting.md"]
+    },
+    {
+      "id": 9,
+      "question": "Where can I find information about billing?",
+      "expected_docs": ["docs/billing.md"]
+    },
+    {
+      "id": 10,
+      "question": "How do I understand my subscription charges?",
+      "expected_docs": ["docs/billing.md"]
+    },
+    {
+      "id": 11,
+      "question": "What is the process for rotating an API key?",
+      "expected_docs": ["docs/api-authentication.md"]
+    },
+    {
+      "id": 12,
+      "question": "How can I revoke an API key?",
+      "expected_docs": ["docs/api-authentication.md"]
+    },
+    {
+      "id": 13,
+      "question": "Where can I find the documentation for account security?",
+      "expected_docs": ["docs/account-management.md"]
+    },
+    {
+      "id": 14,
+      "question": "How does the documentation search tool work?",
+      "expected_docs": ["docs/tool-contracts.md"]
+    },
+    {
+      "id": 15,
+      "question": "What tools are available in DocuBridge MCP?",
+      "expected_docs": ["docs/tool-contracts.md"]
+    }
+  ]
+}
