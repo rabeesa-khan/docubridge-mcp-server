@@ -16,6 +16,7 @@ The project uses a local JSON search index and communicates through the MCP stan
 - Read-only access with no document modification tools.
 - Path validation to restrict access to the docs directory.
 - A 15-question evaluation dataset.
+- Automated tests covering all three tools.
 
 ## Available Tools
 
@@ -42,6 +43,10 @@ docubridge-mcp-server/
 │       ├── search_docs.py
 │       ├── read_doc.py
 │       └── list_sections.py
+├── tests/
+│   ├── test_search_docs.py
+│   ├── test_read_doc.py
+│   └── test_list_sections.py
 ├── requirements.txt
 └── README.md
 ```
@@ -57,11 +62,11 @@ docubridge-mcp-server/
 Clone the repository:
 
 ```bash
-git clone YOUR_REPOSITORY_URL
+git clone https://github.com/rabeesa-khan/docubridge-mcp-server.git
 cd docubridge-mcp-server
 ```
 
-Create a virtual environment:
+Create and activate a virtual environment:
 
 ```powershell
 python -m venv .venv
@@ -90,15 +95,13 @@ The server uses stdio transport and is intended to be launched by an MCP-compati
 
 ## Evaluation
 
-Run:
+Run the evaluation:
 
 ```powershell
 python -m eval.run_eval
 ```
 
-The current evaluation dataset contains 15 questions mapped to expected documentation files.
-
-### Current Results
+### Current Evaluation Results
 
 | Metric | Result |
 |---|---:|
@@ -107,19 +110,29 @@ The current evaluation dataset contains 15 questions mapped to expected document
 | Recall@5 | 100.00% |
 | MRR | 1.0000 |
 
-These results apply only to the current 15-question dataset and do not guarantee the same performance on unseen queries.
+These results apply only to the current 15-question evaluation dataset and do not guarantee the same performance on unseen queries.
+
+## Running Tests
+
+Run the complete test suite:
+
+```powershell
+python -m pytest -v
+```
+
+The test suite contains 15 automated tests covering all three tools, including document retrieval, section extraction, search behavior, and invalid input handling.
 
 ## Design Decisions
 
-### Why three focused tools?
+### Why Three Focused Tools?
 
 Search, retrieval, and section discovery have separate responsibilities. This gives each tool a clear purpose and helps an AI assistant select the appropriate action.
 
-### Why read-only access?
+### Why Read-Only Access?
 
 The server is designed for documentation retrieval and does not expose tools to modify or delete source documents.
 
-### Why a local index?
+### Why a Local Index?
 
 A local JSON index keeps retrieval independent of external search services.
 
@@ -128,7 +141,7 @@ A local JSON index keeps retrieval independent of external search services.
 - Expand the evaluation dataset.
 - Test against unseen queries.
 - Improve ranking and snippet quality.
-- Add automated tests for invalid paths.
+- Add more automated and integration tests.
 - Evaluate tool selection with different MCP clients.
 
 ## Tech Stack
@@ -137,6 +150,7 @@ A local JSON index keeps retrieval independent of external search services.
 - Model Context Protocol (MCP)
 - JSON
 - Markdown
+- Pytest
 - Git and GitHub
 
 ---
