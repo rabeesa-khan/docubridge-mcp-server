@@ -1,73 +1,72 @@
+"""Build the local JSON search index from the Markdown documentation."""
 
-from pathlib import Path
+from __future__ import annotations
+
 import json
-import re
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
 
-
-# Project root: DocuBridge MCP
+# Make the project importable when run as "python index/build_index.py".
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
 
-# Documentation folder
-DOCS_DIR = PROJECT_ROOT / "docs"
+from server.docs import (  # noqa: E402
+    DOCS_DIR,
+    INDEX_FILE,
+    compute_source_hash,
+    doc_files,
+    extract_sections,
+    extract_title,
+    relative_doc_path,
+)
+from server.text import tokenize  # noqa: E402
 
-# Output index file
-INDEX_FILE = PROJECT_ROOT / "index" / "docs_index.json"
-
-
-def extract_title(content: str, file_path: Path) -> str:
-    """Extract the first H1 heading or use the filename."""
-    for line in content.splitlines():
-        if line.startswith("# "):
-            return line[2:].strip()
-
-    return file_path.stem.replace("-", " ").title()
-
-
-def extract_sections(content: str) -> list[str]:
-    """Extract all Markdown headings in their original order."""
-    sections = []
-
-    for line in content.splitlines():
-        match = re.match(r"^(#{1,6})\s+(.+)$", line.strip())
-
-        if match:
-            sections.append(match.group(2).strip())
-
-    return sections
+INDEX_VERSION = 2
 
 
-def build_index() -> list[dict]:
-    """Read Markdown documents and build a searchable JSON index."""
-    documents = []
-
+def build_index() -> dict:
+    """Read Markdown documents and write a versioned, pre-tokenized index."""
     if not DOCS_DIR.exists():
         raise FileNotFoundError(f"Documentation folder not found: {DOCS_DIR}")
 
-    for file_path in sorted(DOCS_DIR.glob("*.md")):
+    files = doc_files()
+    documents = []
+
+    for file_path in files:
         content = file_path.read_text(encoding="utf-8")
+        sections = extract_sections(content)
 
-        relative_path = file_path.relative_to(PROJECT_ROOT).as_posix()
-
-        document = {
+        documents.append({
             "title": extract_title(content, file_path),
-            "path": relative_path,
+            "path": relative_doc_path(file_path.resolve()),
             "content": content,
-            "sections": extract_sections(content),
-        }
+            "sections": sections,
+            "tokens": {
+                "title": tokenize(extract_title(content, file_path)),
+                "headings": tokenize(" ".join(section["title"] for section in sections)),
+                "body": tokenize(content),
+            },
+        })
 
-        documents.append(document)
+    index = {
+        "version": INDEX_VERSION,
+        "built_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "source_hash": compute_source_hash(files),
+        "documents": documents,
+    }
 
     INDEX_FILE.parent.mkdir(parents=True, exist_ok=True)
-
     INDEX_FILE.write_text(
-        json.dumps(documents, indent=2, ensure_ascii=False),
+        json.dumps(index, indent=2, ensure_ascii=False),
         encoding="utf-8",
     )
 
     print(f"Indexed {len(documents)} documents.")
     print(f"Index saved to: {INDEX_FILE}")
 
-    return documents
+    return index
 
 
 if __name__ == "__main__":
