@@ -25,3 +25,8 @@ Thumbs.db
 .pytest_cache/
 .mypy_cache/
 .coverage
+
+# Packaging build output
+*.egg-info/
+build/
+dist/

@@ -1,50 +1,24 @@
+"""Sections tool: list Markdown headings with their levels."""
 
-from pathlib import Path
-import re
+from __future__ import annotations
 
-
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
-DOCS_DIR = (PROJECT_ROOT / "docs").resolve()
+from server.docs import (
+    extract_sections,
+    extract_title,
+    read_doc_file,
+    relative_doc_path,
+)
 
 
 def list_document_sections(path: str) -> dict:
-    """Return all Markdown headings from one exact document."""
-
-    if not isinstance(path, str) or not path.strip():
-        raise ValueError("Document path cannot be empty.")
-
-    requested_path = Path(path)
-
-    if requested_path.is_absolute():
-        raise ValueError("Absolute paths are not allowed.")
-
-    if requested_path.suffix.lower() != ".md":
-        raise ValueError("Only Markdown documents are supported.")
-
-    try:
-        resolved_path = (PROJECT_ROOT / requested_path).resolve()
-        resolved_path.relative_to(DOCS_DIR)
-    except (ValueError, OSError, RuntimeError):
-        raise ValueError("Access outside the docs directory is not allowed.")
-
-    if not resolved_path.is_file():
-        raise FileNotFoundError(f"Document not found: {path}")
-
-    content = resolved_path.read_text(encoding="utf-8")
-
-    sections = []
-
-    for line in content.splitlines():
-        match = re.match(r"^#{1,6}\s+(.+)$", line.strip())
-
-        if match:
-            sections.append(match.group(1).strip())
-
-    title = sections[0] if sections else resolved_path.stem.replace("-", " ").title()
+    """Return all Markdown headings from one exact document, with levels."""
+    resolved_path, content = read_doc_file(path)
+    sections = extract_sections(content)
+    title = extract_title(content, resolved_path)
 
     return {
         "title": title,
-        "path": resolved_path.relative_to(PROJECT_ROOT).as_posix(),
+        "path": relative_doc_path(resolved_path),
         "sections": sections,
     }
 

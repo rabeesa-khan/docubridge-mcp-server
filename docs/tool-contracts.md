@@ -7,6 +7,7 @@
 **Input:**
 - query: string — the user's search terms.
 - limit: integer — maximum number of results; default 5, maximum 10.
+- path: string, optional — restrict results to one document (for example `docs/billing.md`) or one folder (for example `docs`).
 
 **Output:**
 A list of matching documents containing:
@@ -20,6 +21,7 @@ A list of matching documents containing:
 - Never return the complete document through search.
 - Return no more than 10 results.
 - Return an empty list when no matches are found.
+- A snippet is one short plain-text passage with one line of context. It contains no Markdown formatting.
 
 ## 2. read_doc
 
@@ -49,7 +51,7 @@ A list of matching documents containing:
 **Output:**
 - title
 - path
-- sections: list of heading names.
+- sections: list of objects with `level` (1 to 6) and `title`.
 
 **Rules:**
 - Extract Markdown headings beginning with #.
@@ -58,9 +60,30 @@ A list of matching documents containing:
 - Return a clear error if the document does not exist.
 - Never modify the document.
 
+## 4. read_section
+
+**Purpose:** Read one named section of a document without loading the complete document.
+
+**Input:**
+- path: string — exact relative path inside the docs folder.
+- heading: string — heading text from list_sections.
+
+**Output:**
+- title
+- path
+- heading
+- level
+- content
+
+**Rules:**
+- Match the heading text without regard to case, surrounding spaces, or leading numbering.
+- A partial heading name is accepted when it matches exactly one section.
+- Return a clear error with the available section names when the heading is not found.
+- Only access documents inside the docs folder.
+
 ## Global Security Rules
 
-- All three tools are read-only.
+- All four tools are read-only.
 - No document creation, editing, or deletion.
 - No access outside the docs directory.
 - Search results must contain short snippets, not entire documents.
